@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квартиры и дома в Оше, каталог риелтора</title>
+<meta name="description" content="Пример сайта для риелтора: каталог квартир, домов и участков с фото, ценой, районом и кнопкой WhatsApp у каждого объекта.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123456">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Квартиры и дома в Оше">
+<meta property="og:description" content="Каталог с фото, ценой, районом и WhatsApp у каждого объекта">
+<meta property="og:image" content="https://images.unsplash.com/photo-1727982786777-fe204dcac8bf?w=1200&h=630&fit=crop&q=75">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23123456'/%3E%3Cpath d='M8 7h16v18H8z' fill='%23ffcf5c'/%3E%3Cpath d='M15 7h2v18h-2zM8 14h16v2H8z' fill='%23123456'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#catalog" data-t="skip"></a>
+<p class="demo" data-t="demo"></p>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path class="b1" d="M4 3h24v26H4z"/><path class="b2" d="M9 8h14v16H9z"/><path class="b1" d="M15 8h2v16h-2zM9 14.5h14v2H9z"/></svg>
+    <span><b data-t="name"></b><small data-t="role"></small></span>
+  </a>
+  <nav aria-label="Меню">
+    <a href="#catalog" data-t="navCatalog"></a>
+    <a href="#check" data-t="navCheck"></a>
+    <a href="#sell" data-t="navSell"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Тил / Язык">
+    <button type="button" data-lang="ru">Рус</button>
+    <button type="button" data-lang="ky">Кыр</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-t="h1"></h1>
+      <form class="phrase" id="phrase" aria-label="Подбор"></form>
+      <div class="hero-act">
+        <a class="btn" href="#catalog" id="showBtn"></a>
+        <button class="link" type="button" id="reset" data-t="reset"></button>
+      </div>
+    </div>
+    <div class="house">
+      <div class="roof" aria-hidden="true"></div>
+      <div class="windows" id="windows"></div>
+      <div class="ground" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="cat-head">
+      <h2 id="found" aria-live="polite"></h2>
+      <label class="sort"><span data-t="sort"></span>
+        <select id="sort"></select>
+      </label>
+    </div>
+    <ul class="cards" id="cards"></ul>
+    <div class="empty" id="empty" hidden>
+      <p data-t="empty"></p>
+      <a class="btn wa" id="emptyWa" target="_blank" rel="noopener" data-t="emptyBtn"></a>
+    </div>
+  </section>
+
+  <section class="check" id="check">
+    <img src="https://images.unsplash.com/photo-1753861532259-283e5570ef59?w=1100&h=1200&fit=crop&q=70&auto=format" alt="Сулайман-Тоо, Ош" loading="lazy" width="1100" height="1200">
+    <div>
+      <h2 data-t="checkH"></h2>
+      <p data-t="checkP"></p>
+      <ul id="checks"></ul>
+    </div>
+  </section>
+
+  <section class="sell" id="sell">
+    <div>
+      <h2 data-t="sellH"></h2>
+      <p data-t="sellP"></p>
+    </div>
+    <form id="sellForm">
+      <label><span data-t="fType"></span><select name="type" id="sType"></select></label>
+      <label><span data-t="fArea"></span><select name="area" id="sArea"></select></label>
+      <label><span data-t="fSize"></span><input name="size" inputmode="numeric" maxlength="6" placeholder="58" autocomplete="off"></label>
+      <label><span data-t="fPrice"></span><input name="price" inputmode="numeric" maxlength="9" placeholder="55000" autocomplete="off"></label>
+      <button class="btn wa" type="submit" data-t="sellBtn"></button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p data-t="foot"></p>
+  <p><a href="https://knifell.github.io/ilyaz-web-portfolio/" target="_blank" rel="noopener" data-t="made"></a></p>
+</footer>
+
+<a class="picks" id="picks" target="_blank" rel="noopener" hidden></a>
+
+<dialog id="obj" closedby="any" aria-labelledby="objTitle"><div class="obj" id="objBody"></div></dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
