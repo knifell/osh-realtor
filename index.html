@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Квартиры и дома в Оше, каталог риелтора</title>
-<meta name="description" content="Пример сайта для риелтора: каталог квартир, домов и участков с фото, ценой, районом и кнопкой WhatsApp у каждого объекта.">
+<meta name="description" content="Пример сайта для риелтора: 3D-макет города, каталог квартир, домов и участков с фото, ценой, районом и кнопкой WhatsApp у каждого объекта.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#123456">
+<meta name="theme-color" content="#0f2a49">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Квартиры и дома в Оше">
 <meta property="og:description" content="Каталог с фото, ценой, районом и WhatsApp у каждого объекта">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#catalog" data-t="skip"></a>
@@ -29,6 +29,7 @@
   </a>
   <nav aria-label="Меню">
     <a href="#catalog" data-t="navCatalog"></a>
+    <a href="#stories" data-t="navStories"></a>
     <a href="#check" data-t="navCheck"></a>
     <a href="#sell" data-t="navSell"></a>
   </nav>
@@ -39,19 +40,26 @@
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-text">
       <h1 data-t="h1"></h1>
       <form class="phrase" id="phrase" aria-label="Подбор"></form>
       <div class="hero-act">
-        <a class="btn" href="#catalog" id="showBtn"></a>
+        <a class="btn lamp" href="#catalog" id="showBtn"></a>
         <button class="link" type="button" id="reset" data-t="reset"></button>
       </div>
     </div>
-    <div class="house">
+    <div class="stage" id="stage">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <div class="tags" id="tags"></div>
+      <div class="when" role="group" aria-label="Время суток">
+        <button type="button" data-day="0" aria-pressed="true" data-t="dusk"></button>
+        <button type="button" data-day="1" aria-pressed="false" data-t="day"></button>
+      </div>
+    </div>
+    <div class="house" hidden>
       <div class="roof" aria-hidden="true"></div>
       <div class="windows" id="windows"></div>
-      <div class="ground" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -69,27 +77,49 @@
     </div>
   </section>
 
+  <section class="stories" id="stories">
+    <div class="st-head">
+      <h2 data-t="stH"></h2>
+      <p data-t="stP"></p>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
   <section class="check" id="check">
-    <img src="https://images.unsplash.com/photo-1753861532259-283e5570ef59?w=1100&h=1200&fit=crop&q=70&auto=format" alt="Сулайман-Тоо, Ош" loading="lazy" width="1100" height="1200">
-    <div>
+    <img src="https://images.unsplash.com/photo-1753861532259-283e5570ef59?w=1800&h=1300&fit=crop&q=70&auto=format" alt="Сулайман-Тоо, Ош" loading="lazy" width="1800" height="1300">
+    <div class="paper" id="paper">
       <h2 data-t="checkH"></h2>
       <p data-t="checkP"></p>
       <ul id="checks"></ul>
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="arc" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs>
+        <circle cx="100" cy="100" r="93"/><circle cx="100" cy="100" r="54"/>
+        <text><textPath href="#arc" id="stampT" textLength="432"></textPath></text>
+        <path d="m74 101 19 19 36-40"/>
+      </svg>
     </div>
   </section>
 
   <section class="sell" id="sell">
-    <div>
+    <div class="who">
+      <div class="face"><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="27"/><path d="M8 150c0-36 22-56 52-56s52 20 52 56z"/></svg><span data-t="face"></span></div>
+      <div>
+        <h2 data-t="whoH"></h2>
+        <p data-t="whoP"></p>
+        <a class="btn wa" id="whoWa" target="_blank" rel="noopener" data-t="emptyBtn"></a>
+      </div>
+    </div>
+    <div class="offer">
       <h2 data-t="sellH"></h2>
       <p data-t="sellP"></p>
+      <form id="sellForm">
+        <label><span data-t="fType"></span><select name="type" id="sType"></select></label>
+        <label><span data-t="fArea"></span><select name="area" id="sArea"></select></label>
+        <label><span data-t="fSize"></span><input name="size" inputmode="numeric" maxlength="6" placeholder="58" autocomplete="off"></label>
+        <label><span data-t="fPrice"></span><input name="price" inputmode="numeric" maxlength="9" placeholder="55000" autocomplete="off"></label>
+        <button class="btn" type="submit" data-t="sellBtn"></button>
+      </form>
     </div>
-    <form id="sellForm">
-      <label><span data-t="fType"></span><select name="type" id="sType"></select></label>
-      <label><span data-t="fArea"></span><select name="area" id="sArea"></select></label>
-      <label><span data-t="fSize"></span><input name="size" inputmode="numeric" maxlength="6" placeholder="58" autocomplete="off"></label>
-      <label><span data-t="fPrice"></span><input name="price" inputmode="numeric" maxlength="9" placeholder="55000" autocomplete="off"></label>
-      <button class="btn wa" type="submit" data-t="sellBtn"></button>
-    </form>
   </section>
 </main>
 
@@ -98,11 +128,13 @@
   <p><a href="https://knifell.github.io/ilyaz-web-portfolio/" target="_blank" rel="noopener" data-t="made"></a></p>
 </footer>
 
-<a class="picks" id="picks" target="_blank" rel="noopener" hidden></a>
+<button class="picks" id="picks" type="button" hidden></button>
 
 <dialog id="obj" closedby="any" aria-labelledby="objTitle"><div class="obj" id="objBody"></div></dialog>
+<dialog id="cmp" closedby="any" aria-labelledby="cmpTitle"><div class="cmp" id="cmpBody"></div></dialog>
+<dialog id="story" aria-label="Видеообзор"><div class="story" id="storyBody" tabindex="-1" autofocus></div></dialog>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
