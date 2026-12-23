@@ -8,3 +8,4 @@
 Фото для превью ссылки: 1727982786777-fe204dcac8bf
 
 3D: [three.js](https://threejs.org) 0.170, лицензия MIT (vendor/three-LICENSE.txt). Модель города сделана кодом в scene.js.
+Фото с ключами: 1741156386380-0236c72eb6f9

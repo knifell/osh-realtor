@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Квартиры и дома в Оше, каталог риелтора</title>
-<meta name="description" content="Пример сайта для риелтора: 3D-макет города, каталог квартир, домов и участков с фото, ценой, районом и кнопкой WhatsApp у каждого объекта.">
+<meta name="description" content="Недвижимость в Оше: каталог квартир, домов и участков с фото, ценой, районом и кнопкой WhatsApp у каждого объекта.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f2a49">
 <meta property="og:type" content="website">
@@ -16,12 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#catalog" data-t="skip"></a>
-<p class="demo" data-t="demo"></p>
-
 <header class="top">
   <a class="brand" href="#top">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path class="b1" d="M4 3h24v26H4z"/><path class="b2" d="M9 8h14v16H9z"/><path class="b1" d="M15 8h2v16h-2zM9 14.5h14v2H9z"/></svg>
@@ -33,6 +31,7 @@
     <a href="#check" data-t="navCheck"></a>
     <a href="#sell" data-t="navSell"></a>
   </nav>
+  <a class="btn lamp call" id="topWa" target="_blank" rel="noopener">WhatsApp</a>
   <div class="lang" role="group" aria-label="Тил / Язык">
     <button type="button" data-lang="ru">Рус</button>
     <button type="button" data-lang="ky">Кыр</button>
@@ -100,9 +99,14 @@
     </div>
   </section>
 
+  <section class="steps">
+    <h2 data-t="stepsH"></h2>
+    <ol id="steps"></ol>
+  </section>
+
   <section class="sell" id="sell">
     <div class="who">
-      <div class="face"><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="27"/><path d="M8 150c0-36 22-56 52-56s52 20 52 56z"/></svg><span data-t="face"></span></div>
+      <img class="face" src="https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?w=640&h=800&fit=crop&q=72&auto=format" alt="" loading="lazy" width="640" height="800">
       <div>
         <h2 data-t="whoH"></h2>
         <p data-t="whoP"></p>
@@ -134,7 +138,7 @@
 <dialog id="cmp" closedby="any" aria-labelledby="cmpTitle"><div class="cmp" id="cmpBody"></div></dialog>
 <dialog id="story" aria-label="Видеообзор"><div class="story" id="storyBody" tabindex="-1" autofocus></div></dialog>
 
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

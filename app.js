@@ -25,7 +25,8 @@ const area = o => AREAS[o.area][state.lang];
 const title = o => (o.rooms ? `${t().type1[o.type]}, ${t().rooms(o.rooms)}` : t().type1[o.type]);
 const size = o => `${o.size} ${o.type === 'land' ? t().sot : t().m2}`;
 const facts = o => [size(o), o.floor && `${o.floor} ${t().floor}`, o.plot && `${t().plot} ${o.plot} ${t().sot}`].filter(Boolean).join(', ');
-const askLink = o => wa(t().msgObj(`${title(o)}, ${area(o)}, ${money(o.price)}`, linkTo(o.id)));
+const line = o => { const s = `${title(o)}, ${area(o)}, ${money(o.price)}`; return s[0].toLowerCase() + s.slice(1); };
+const askLink = o => wa(t().msgObj(line(o), linkTo(o.id)));
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICON = {
   heart: svg('M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z'),
@@ -53,7 +54,7 @@ function options() {
   };
 }
 const textOf = (key, opts = options()) => opts[key].list.find(x => x[0] === state.f[key])[1];
-const noRooms = () => state.f.type === 'land' || state.f.type === 'shop';
+const noRooms = () => !['flat', 'house'].includes(state.f.type);
 const template = () => noRooms() ? t().phrase.replace(/ [^ ]+ \{rooms\},/, '') : t().phrase;
 const phraseText = () => template().replace(/\{(\w+)\}/g, (_, k) => textOf(k));
 
@@ -91,7 +92,7 @@ function renderList() {
   $$('.win').forEach(w => w.classList.toggle('off', !list.some(o => o.id === +w.dataset.id)));
   city?.setMatches(list.map(o => o.id), isFiltered());
   $('#showBtn').textContent = L.show(list.length);
-  $('#found').textContent = L.found(list.length);
+  $('#found').textContent = isFiltered() ? L.found(list.length) : L.foundAll(list.length);
   $('#reset').hidden = !isFiltered();
   $('#empty').hidden = list.length > 0;
   $('#emptyWa').href = wa(L.msgFind(phraseText()));
@@ -309,7 +310,8 @@ function renderAll() {
   $('#stampT').textContent = L.stamp;
   $('#sType').innerHTML = Object.values(L.type1).map(v => `<option>${v}</option>`).join('');
   $('#sArea').innerHTML = Object.values(AREAS).map(a => `<option>${a[state.lang]}</option>`).join('');
-  $('#whoWa').href = wa(L.msgHi);
+  $('#steps').innerHTML = L.steps.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+  $('#whoWa').href = $('#topWa').href = wa(L.msgHi);
   renderPhrase(); renderWindows(); renderList(); renderRail(); renderPicks(); labels(); route();
 }
 
@@ -352,7 +354,7 @@ function setDay(on) {
 function noCity() { $('#hero').classList.add('flat'); $('.house').hidden = false; $('#stage').hidden = true; renderWindows(); renderList(); renderPicks(); }
 async function loadCity() {
   try {
-    const { createScene } = await import('./scene.js?v=2');
+    const { createScene } = await import('./scene.js?v=3');
     city = createScene({
       stage: $('#stage'), canvas: $('#city'), tagsEl: $('#tags'),
       // Где на экране стоит город: на компьютере справа от фразы, на телефоне под ней
